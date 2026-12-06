@@ -1,5 +1,9 @@
 # Coding Variant Consequence Analyzer
 
+🔗 **Live Demo:** [https://username.github.io/variant-analyzer/](https://username.github.io/variant-analyzer/)
+
+**[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen)](https://username.github.io/variant-analyzer/)**
+
 A lightweight, educational bioinformatics tool built with plain HTML, CSS and JavaScript. It simulates genetic mutations in coding DNA sequences (CDS), translates the reference and mutated sequences into amino acid chains, and classifies the resulting protein consequences.
 
 Developed as part of Bioinformatics coursework (connecting **Lab 2: Translation** and **Lab 3: Genetic Variants**).
