@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Coding Variant Consequence Analyzer</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+  <main>
+    <h1>Coding Variant Consequence Analyzer</h1>
+    <p class="subtitle">محاكاة الطفرات في تسلسل DNA المُشفّر (CDS)، ترجمة البروتين قبل/بعد الطفرة، وتصنيف النتيجة.
+      الترقيم: 1-based.</p>
+
+    <section class="card">
+      <h2>1) تسلسل CDS المرجعي</h2>
+      <label for="sequenceInput">Reference CDS (A/T/C/G، يبدأ بـ ATG، وطوله يقبل القسمة على 3)</label>
+      <textarea id="sequenceInput" spellcheck="false"></textarea>
+      <button class="ghost" id="exampleButton">تحميل مثال</button>
+      <div id="sequenceInfo" class="subtitle code"></div>
+    </section>
+
+    <section class="card">
+      <h2>2) متغير واحد</h2>
+      <div class="grid">
+        <div><label for="typeInput">Type</label>
+          <select id="typeInput">
+            <option>SUB</option>
+            <option>INS</option>
+            <option>DEL</option>
+          </select>
+        </div>
+        <div><label for="positionInput">pos</label><input id="positionInput" type="number" min="1" value="4"></div>
+        <div><label for="refInput">ref</label><input id="refInput" value="G"></div>
+        <div><label for="altInput">alt</label><input id="altInput" value="A"></div>
+      </div>
+      <p class="subtitle">SUB: يستبدل ابتداءً من pos. DEL: يحذف ref ابتداءً من pos (alt = -). INS: يُدخل alt بعد pos
+        (ref = -).</p>
+      <button id="analyzeButton">تحليل</button>
+      <div id="singleResult"></div>
+    </section>
+
+    <section class="card">
+      <h2>3) معالجة دفعية (CSV / TSV)</h2>
+      <label for="batchInput">الأعمدة: id, type, pos, ref, alt</label>
+      <textarea id="batchInput" spellcheck="false"></textarea>
+      <button id="batchButton">تحليل الجدول</button>
+      <button class="ghost" id="downloadButton">تنزيل CSV</button>
+      <div class="table-wrap" id="batchResult"></div>
+    </section>
+  </main>
+
+  <!-- الترتيب مهم: كل ملف يعتمد على الملفات اللي قبله -->
+  <script src="js/geneticCode.js"></script>
+  <script src="js/translation.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/mutation.js"></script>
+  <script src="js/classifier.js"></script>
+  <script src="js/analyzer.js"></script>
+  <script src="js/report.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
