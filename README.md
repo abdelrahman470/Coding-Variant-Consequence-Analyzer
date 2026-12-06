@@ -133,4 +133,4 @@ raw text -> validateSequence -> applyVariant -> translateDna (x2) -> classifyVar
 
 ## License
 
-Add your license here (for example MIT), or remove this section.
+MIT License.
